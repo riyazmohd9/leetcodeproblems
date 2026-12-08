@@ -14,8 +14,4 @@ class Solution(object):
 
             n=su
 
-        if n==1:
-            return True
-
-        else:
-            return False
+        return n==1
