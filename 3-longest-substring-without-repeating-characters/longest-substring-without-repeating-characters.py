@@ -1,20 +1,23 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        count=maxi = 0
-        res = ""
-        for i in s:
-            if i not in res:
-                res += i
-                count += 1
-                maxi = max(maxi,count)
-            elif i == res[-1]:
-                maxi = max(maxi,count)
-                res = i
-                count = 1
 
+        axar = set()
+        l=0
+        res=0
+
+        for r in range(len(s)):
+            if s[r] not in axar:
+                axar.add(s[r])
             else:
-                res  = res[res.index(i)+1:]+i
-                count = len(res)
-                maxi = max(maxi,count)
-        return maxi
+                res = max(len(axar),res)
+                while s[r] in axar:
+                    axar.remove(s[l])
+                    l+=1
+                axar.add(s[r])
+        res = max(len(axar),res)
+        return res
+                
+
+
+        
        
