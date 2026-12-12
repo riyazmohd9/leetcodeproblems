@@ -1,13 +1,12 @@
-class Solution:
-    def findTheDifference(self, s: str, t: str) -> str:
-        counts = {}
-        
-        # Count frequencies in s
-        for char in s:
-            counts[char] = counts.get(char, 0) + 1
+class Solution(object):
+    def findTheDifference(self, s, t):
+        for i in t:
+            if i not in s or t.count(i) != s.count(i):
+                return i
+                
+             
             
-        # Match against t
-        for char in t:
-            if char not in counts or counts[char] == 0:
-                return char
-            counts[char] -= 1
+
+
+        
+        
