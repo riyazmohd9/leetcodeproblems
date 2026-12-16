@@ -5,17 +5,13 @@
 #         self.next = next
 class Solution:
     def removeElements(self, head: ListNode | None, val: int) -> ListNode | None:
-        dummy = ListNode(-1)
-        dummy.next = head
-        prev= dummy
-        temp = head
-
-        while temp:
-            if temp.val == val:
-                prev.next = temp.next
+        dummy = ListNode(-1,head)
+        temp = dummy
+        while temp.next:
+            if temp.next.val == val:
+                temp.next = temp.next.next
             else:
-                prev = temp
-            temp = temp.next
+                temp = temp.next
         return dummy.next
         
 
