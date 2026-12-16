@@ -6,7 +6,6 @@
 class Solution:
     def mergeTwoLists(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
         res = ListNode(0)
-        res.next = None
         temp = res
         while l1 and l2:
             if l1.val< l2.val:
